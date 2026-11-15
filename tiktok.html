@@ -78,6 +78,12 @@ table.fx{width:100%;border-collapse:collapse;margin-top:1.2rem;font-size:.95rem;
 table.fx td{padding:.7rem 0;border-bottom:1px solid var(--line);color:#453e3b;}
 table.fx td:last-child{text-align:right;font-weight:600;color:var(--brown);}
 @media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr);}}
+.funnel{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.6rem;}
+.funnel .stat .sub{font-size:.8rem;color:var(--muted);margin-top:.3rem;}
+.lesson{border-left:3px solid var(--accent);padding:.2rem 0 .2rem 1.2rem;margin:1.6rem 0;}
+.lesson h3{font-size:1.02rem;color:var(--brown);margin-bottom:.35rem;}
+.lesson p{margin:0;}
+@media(max-width:700px){.funnel{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -92,29 +98,51 @@ table.fx td:last-child{text-align:right;font-weight:600;color:var(--brown);}
 <header class="hero">
   <div class="wrap">
     <p class="eyebrow">TikTok Effect House · Creator &amp; Designer</p>
-    <h1>AR effects with 8M+ views</h1>
-    <p class="sub">I designed and published five augmented reality effects on TikTok Effect House. Together they've been viewed more than 8 million times, and my lead effect ranks in the top 5% of all effects.</p>
+    <h1>From curious user to a top-5% effect</h1>
+    <p class="sub">I taught myself to build augmented reality effects for TikTok. Five effects later, they've been viewed more than 8 million times, and one ranks in the top 5% of all effects on the platform.</p>
     <div class="meta">
       <div><div class="k">Role</div><div class="v">Creator &amp; Designer</div></div>
-      <div><div class="k">Platform</div><div class="v">TikTok Effect House</div></div>
+      <div><div class="k">Tools</div><div class="v">Effect House · Visual Scripting</div></div>
       <div><div class="k">Effects published</div><div class="v">5</div></div>
     </div>
     <div class="stats">
       <div class="stat"><div class="n">8M+</div><div class="l">Views</div></div>
       <div class="stat"><div class="n">490K+</div><div class="l">Tries</div></div>
-      <div class="stat"><div class="n">430K+</div><div class="l">Likes</div></div>
-      <div class="stat"><div class="n">67K+</div><div class="l">Shares</div></div>
+      <div class="stat"><div class="n">33K+</div><div class="l">Posts</div></div>
+      <div class="stat"><div class="n">Top 5%</div><div class="l">Lead effect</div></div>
     </div>
   </div>
 </header>
 
 <section class="block">
   <div class="wrap">
-    <p class="label">Creator Dashboard</p>
-    <h2>Performance across all five effects</h2>
-    <p>Across my five published effects: <strong>8,025,679 views</strong>, 491,612 tries, 33,820 posts, 432,797 likes, and 67,377 shares.</p>
+    <p class="label">Why I Started</p>
+    <h2>Curious about what makes an effect go viral</h2>
+    <p>I used effects on TikTok all the time, and I kept noticing the same thing: one effect would suddenly be everywhere, used in thousands of videos in a few days. I wanted to know why some caught on and others didn't, and whether I could build one that did.</p>
+    <p>TikTok's Effect House lets anyone create and publish effects, so I downloaded it and started learning.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <p class="label">How I Built Them</p>
+    <h2>Two ways to make an effect</h2>
+    <p>I used two approaches depending on what the effect needed to do.</p>
+    <div class="pillars">
+      <div class="pillar"><div class="num">01</div><h3>Templates + my own designs</h3><p>For some effects, I started from an Effect House template and replaced its assets with images I designed. This let me test an idea quickly and focus on the look.</p></div>
+      <div class="pillar"><div class="num">02</div><h3>Programmed with Visual Scripting</h3><p>For others, I built the behavior myself in Visual Scripting, Effect House's node-based programming system, connecting logic blocks to control how the effect responds and animates.</p></div>
+    </div>
+    <p style="margin-top:1.6rem;">Then I published, watched the numbers in my creator dashboard, and used what I saw to decide what to make next.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <p class="label">The Results</p>
+    <h2>8 million views across five effects</h2>
+    <p>Across my five effects: <strong>8,025,679 views</strong>, 491,612 tries, 33,820 posts, 432,797 likes, and 67,377 shares.</p>
     <div class="shot"><img src="tiktok-dashboard.jpg" alt="Effect House creator dashboard showing 8,025,679 total views, 491,612 tries, 33,820 posts, 432,797 likes and 67,377 shares"></div>
-    <p class="cap">Screenshot of my Effect House creator dashboard.</p>
+    <p class="cap">My Effect House creator dashboard.</p>
     <table class="fx">
       <tr><td>Hearts and Kisses</td><td>4.7M views</td></tr>
       <tr><td>Winter Love</td><td>1.5M views</td></tr>
@@ -128,16 +156,38 @@ table.fx td:last-child{text-align:right;font-weight:600;color:var(--brown);}
 <section class="block">
   <div class="wrap">
     <p class="label">Lead Effect</p>
-    <h2>Hearts and Kisses: top 5% of effects</h2>
-    <p>My most popular effect, a frame effect, ranks in the <strong>top 5% of all effects</strong> on TikTok. It reached 4.7M views and 155K tries, and 16K people posted videos with it.</p>
-    <div class="pillars">
-      <div class="pillar"><div class="num">4.7M</div><h3>Views</h3><p>Top 5% of all Effect House effects.</p></div>
-      <div class="pillar"><div class="num">10.6%</div><h3>Try-to-post conversion</h3><p>16,432 posts from 155,100 tries.</p></div>
-      <div class="pillar"><div class="num">230K</div><h3>Likes</h3><p>229,657 likes on videos using the effect.</p></div>
-      <div class="pillar"><div class="num">37.7K</div><h3>Shares</h3><p>37,666 shares of videos using the effect.</p></div>
+    <h2>Hearts and Kisses: top 5% of all effects</h2>
+    <p>My most popular effect is a frame effect that reached 4.7M views. What stood out wasn't just the reach. It was how often people who tried it went on to post with it.</p>
+    <div class="funnel">
+      <div class="stat"><div class="n">4.77M</div><div class="l">Views</div><div class="sub">People who saw it in a video</div></div>
+      <div class="stat"><div class="n">155K</div><div class="l">Tries</div><div class="sub">People who opened it on camera</div></div>
+      <div class="stat"><div class="n">16.4K</div><div class="l">Posts</div><div class="sub">10.6% of tries, vs. 6.9% across all my effects</div></div>
     </div>
     <div class="shot"><img src="tiktok-hearts-and-kisses.jpg" alt="Hearts and Kisses effect dashboard showing 4,765,441 views, top 5% of effects, 155,100 tries, 16,432 posts"></div>
-    <p class="cap">Screenshot of the Hearts and Kisses effect dashboard.</p>
+    <p class="cap">The Hearts and Kisses effect dashboard.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <p class="label">What I Learned</p>
+    <h2>Lessons I now use when thinking about products</h2>
+    <div class="lesson">
+      <h3>Posts are the metric that matters, not views</h3>
+      <p>Every post puts the effect in front of a new audience, so posting is what makes an effect spread. Hearts and Kisses turned 10.6% of tries into posts, well above my 6.9% average, and that's a big part of why it reached the top 5%. I learned to look past the biggest number on the dashboard to the step that actually drives growth.</p>
+    </div>
+    <div class="lesson">
+      <h3>Emotion beats novelty</h3>
+      <p>My three love-themed effects (Hearts and Kisses, Winter Love, and Autumn Love) brought in about 7 million of my 8 million views, around 88%. The novelty effects got far less use. People share things that help them express a feeling, especially toward someone else.</p>
+    </div>
+    <div class="lesson">
+      <h3>Simple is easier to say yes to</h3>
+      <p>My best performer was a frame, one of the simplest kinds of effect. It worked the moment you opened it, with nothing to learn. The less a user has to figure out, the more likely they are to use something and share it.</p>
+    </div>
+    <div class="lesson">
+      <h3>The product is its own marketing</h3>
+      <p>Every video made with one of my effects advertised it to that creator's audience, for free. Designing something people want to post is a growth strategy, and it's the same idea behind referral loops and shareable features in any product.</p>
+    </div>
   </div>
 </section>
 
