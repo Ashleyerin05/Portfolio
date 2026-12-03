@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://www.ashleyholness.site/Portrait.png">
 <meta name="twitter:card" content="summary_large_image">
 <title>Ashley Erin Holness — Product, AI & Design</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
 :root{
@@ -53,7 +53,7 @@ a{color:inherit;text-decoration:none;}
 .nav-links a:hover{color:var(--brown);}
 
 /* HERO */
-.hero{padding:7rem 0 5rem;}
+.hero{padding:6rem 0 4.5rem;}
 .hero-inner{max-width:none;margin:0 auto;padding:0 48px;}
 .hero h1{
   font-family:'Playfair Display',serif;
@@ -92,11 +92,12 @@ a{color:inherit;text-decoration:none;}
 
 /* ABOUT */
 .about{border-top:1px solid var(--line);}
-.about-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:4rem;align-items:start;}
-.about-photo{max-width:520px;border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:#e8e2dc;}
+.about-grid{display:grid;grid-template-columns:minmax(260px,420px) minmax(0,620px);gap:clamp(40px,6vw,88px);align-items:center;margin-top:1.5rem;}
+.about-photo{border-radius:8px;overflow:hidden;aspect-ratio:4/5;background:#e8e2dc;}
 .about-photo img{width:100%;height:100%;object-fit:cover;}
-.about-body p{color:#4a4340;font-size:1.02rem;line-height:1.85;}
-.about-body p + p{margin-top:1.2rem;}
+.about-body p{color:#4a4340;font-size:1.08rem;line-height:1.8;}
+.about-body p + p{margin-top:1.1rem;}
+.about-body p:first-child{font-family:'Playfair Display',serif;font-size:1.4rem;line-height:1.4;color:var(--brown);}
 
 /* SELECTED WORK — sized to match allishachoi.com */
 .work{border-top:1px solid var(--line);}
@@ -114,13 +115,108 @@ a{color:inherit;text-decoration:none;}
 .card-tag{font-size:13px;font-weight:500;letter-spacing:-.02em;text-transform:uppercase;color:#6d6d6d;text-align:right;}
 .card-media{
   margin-top:6px;aspect-ratio:606/396;border-radius:8px;overflow:hidden;background:#efe9e3;
+  position:relative;container-type:inline-size;
 }
-.card-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease;}
-.card-media.contain img{object-fit:contain;}
-.card-media.dark{background:#161616;}
-.card:hover .card-media img{transform:scale(1.035);}
-.card-media img.fc-crop{object-position:50% 62%;transform:scale(2.3);transform-origin:51% 57%;}
-.card:hover .card-media img.fc-crop{transform:scale(2.38);}
+.card:hover .card-media .cv{transform:scale(1.035);}
+
+/* PROJECT COVERS (built in HTML so they stay sharp at any size) */
+.cv{position:absolute;inset:0;overflow:hidden;line-height:normal;letter-spacing:normal;text-align:left;-webkit-font-smoothing:antialiased;transition:transform .6s ease;}
+.cv-safety svg{width:100%;height:100%;}
+.cv-studiokey{background:radial-gradient(120% 120% at 78% 40%,#24392b 0%,#18261d 55%,#121c16 100%);color:#fff;font-family:'DM Sans'}
+.cv-studiokey .studiokey-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 0.165cqw,transparent 0.165cqw),linear-gradient(90deg,rgba(255,255,255,.035) 0.165cqw,transparent 0.165cqw);background-size:6.271cqw 6.271cqw}
+.cv-studiokey .studiokey-l{position:absolute;left:6.271cqw;top:0;bottom:0;width:44.554cqw;display:flex;flex-direction:column;justify-content:center}
+.cv-studiokey .studiokey-lab{font-family:'DM Mono';font-size:1.403cqw;letter-spacing:.14em;color:#a9b8a6;display:flex;align-items:center;gap:1.32cqw;margin-bottom:1.98cqw}
+.cv-studiokey .studiokey-lab:before{content:'';width:2.97cqw;height:0.165cqw;background:#a9b8a6}
+.cv-studiokey h1{font-family:'Instrument Serif';font-weight:400;font-size:10.891cqw;line-height:.95;letter-spacing:-.01em}
+.cv-studiokey h1 em{color:#c8dbc0}
+.cv-studiokey p{font-weight:300;font-size:1.98cqw;line-height:1.55;color:#bdb7ad;margin:2.31cqw 0 2.64cqw;max-width:39.604cqw}
+.cv-studiokey .studiokey-chips{display:flex;flex-wrap:wrap;gap:0.99cqw;max-width:42.904cqw}
+.cv-studiokey .studiokey-chip{font-family:'DM Mono';font-size:1.403cqw;color:#d5ddd1;border:0.165cqw solid rgba(255,255,255,.13);background:rgba(255,255,255,.04);border-radius:0.825cqw;padding:0.825cqw 1.32cqw}
+.cv-studiokey .studiokey-card{position:absolute;background:rgba(246,244,239,.97);color:#1d2a21;border-radius:2.31cqw;box-shadow:0 4.95cqw 9.901cqw rgba(0,0,0,.45),0 0 0 0.165cqw rgba(255,255,255,.06)}
+.cv-studiokey .studiokey-c1{left:51.485cqw;top:7.261cqw;width:41.584cqw;padding:2.64cqw 2.64cqw 1.98cqw;transform:rotate(-2deg)}
+.cv-studiokey .studiokey-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1.65cqw}
+.cv-studiokey .studiokey-h b{font-family:'Instrument Serif';font-weight:400;font-size:3.465cqw}
+.cv-studiokey .studiokey-h span{font-family:'DM Mono';font-size:1.238cqw;color:#7d8a7f;letter-spacing:.08em}
+.cv-studiokey .studiokey-row{display:grid;grid-template-columns:7.591cqw 1fr 5.611cqw;align-items:center;gap:1.32cqw;padding:1.32cqw 0;border-top:0.165cqw solid #e4e0d6;font-size:1.65cqw}
+.cv-studiokey .studiokey-row .studiokey-t{font-family:'DM Mono';font-size:1.403cqw;color:#6b776d}
+.cv-studiokey .studiokey-row .studiokey-n{font-weight:500}
+.cv-studiokey .studiokey-row .studiokey-n small{display:block;font-weight:400;color:#8a938b;font-size:1.32cqw;margin-top:0.33cqw}
+.cv-studiokey .studiokey-bar{height:0.66cqw;border-radius:0.495cqw;background:#e2e6dc;margin-top:0.825cqw;overflow:hidden}
+.cv-studiokey .studiokey-bar i{display:block;height:100%;background:#3f6a4b;border-radius:0.495cqw}
+.cv-studiokey .studiokey-row .studiokey-p{font-family:'DM Mono';font-size:1.403cqw;text-align:right;color:#3f6a4b}
+.cv-studiokey .studiokey-c2{left:64.686cqw;top:48.185cqw;width:32.673cqw;padding:1.98cqw 2.31cqw;background:#2f4a37;color:#eef3ea;transform:rotate(1.5deg)}
+.cv-studiokey .studiokey-c2 .studiokey-k{font-family:'DM Mono';font-size:1.238cqw;letter-spacing:.12em;color:#c8dbc0;display:flex;gap:0.99cqw;align-items:center}
+.cv-studiokey .studiokey-c2 .studiokey-k:before{content:'';width:0.99cqw;height:0.99cqw;border-radius:50%;background:#c8dbc0;box-shadow:0 0 1.32cqw #c8dbc0}
+.cv-studiokey .studiokey-c2 p{color:#e4ebe0;font-size:1.733cqw;margin:1.155cqw 0 0;max-width:none;font-weight:400}
+.cv-tiktok{background:#0a0a0e;color:#fff;font-family:'Inter'}
+.cv-tiktok .tiktok-g1{position:absolute;width:69.307cqw;height:69.307cqw;border-radius:50%;background:#ff2d6f;filter:blur(18.152cqw);opacity:.42;right:-14.851cqw;top:-19.802cqw}
+.cv-tiktok .tiktok-g2{position:absolute;width:52.805cqw;height:52.805cqw;border-radius:50%;background:#25d9e4;filter:blur(18.152cqw);opacity:.22;left:-19.802cqw;bottom:-26.403cqw}
+.cv-tiktok .tiktok-l{position:absolute;left:6.601cqw;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
+.cv-tiktok .tiktok-lab{font-family:'DM Mono';font-size:1.403cqw;letter-spacing:.16em;color:#b9b9c4}
+.cv-tiktok .tiktok-big{font-weight:800;font-size:21.782cqw;line-height:.9;letter-spacing:-.06em;margin:1.65cqw 0 0.33cqw;background:linear-gradient(180deg,#fff 30%,#ffb3c9 100%);-webkit-background-clip:text;color:transparent}
+.cv-tiktok .tiktok-sub{font-size:2.475cqw;font-weight:500;color:#e8e8ee;letter-spacing:-.01em}
+.cv-tiktok .tiktok-stats{display:flex;gap:3.63cqw;margin-top:4.29cqw}
+.cv-tiktok .tiktok-stats div{font-weight:700;font-size:3.135cqw;letter-spacing:-.02em}
+.cv-tiktok .tiktok-stats small{display:block;font-family:'DM Mono';font-weight:400;font-size:1.32cqw;letter-spacing:.12em;color:#8f8f9c;margin-top:0.495cqw}
+.cv-tiktok .tiktok-card{position:absolute;right:6.271cqw;top:13.861cqw;width:34.983cqw;padding:2.97cqw;border-radius:2.64cqw;background:linear-gradient(160deg,#25202a,#17151b);border:0.165cqw solid rgba(255,255,255,.09);box-shadow:0 4.95cqw 9.901cqw rgba(0,0,0,.55);transform:rotate(3deg)}
+.cv-tiktok .tiktok-top{display:flex;align-items:center;gap:1.65cqw}
+.cv-tiktok .tiktok-thumb{width:6.271cqw;height:6.271cqw;border-radius:1.485cqw;background:radial-gradient(circle at 50% 40%,#ff7aa5,#8a2a6a 60%,#2a1030);display:grid;place-items:center;font-size:2.97cqw;color:#fff}
+.cv-tiktok .tiktok-top b{font-size:2.145cqw;font-weight:600;display:block}
+.cv-tiktok .tiktok-top span{font-size:1.485cqw;color:#8ee6a6}
+.cv-tiktok .tiktok-v{font-weight:700;font-size:5.611cqw;letter-spacing:-.03em;margin-top:2.64cqw}
+.cv-tiktok .tiktok-vl{font-family:'DM Mono';font-size:1.32cqw;letter-spacing:.12em;color:#9a9aa6}
+.cv-tiktok .tiktok-pill{display:inline-block;margin-top:1.65cqw;font-size:1.568cqw;font-weight:600;padding:0.825cqw 1.485cqw;border-radius:3.3cqw;background:rgba(255,45,111,.16);color:#ff8fb1;border:0.165cqw solid rgba(255,45,111,.35)}
+.cv-tiktok .tiktok-rate{margin-top:2.31cqw;padding-top:1.98cqw;border-top:0.165cqw solid rgba(255,255,255,.08);display:flex;justify-content:space-between;font-size:1.65cqw;color:#c9c9d3}
+.cv-tiktok .tiktok-rate b{color:#fff}
+.cv-tiktok .tiktok-h{position:absolute;color:#ff3d7f;text-shadow:0 0 2.31cqw rgba(255,61,127,.8)}
+.cv-frycycle{background:radial-gradient(90% 110% at 75% 55%,#fffdf8 0%,#f5efe3 70%,#ece3d2 100%);font-family:'Inter';color:#2c3322}
+.cv-frycycle .frycycle-wave{position:absolute;left:-6.601cqw;right:-6.601cqw;bottom:-24.752cqw;height:39.604cqw;border-radius:50%;background:#a9bd7c;opacity:.35}
+.cv-frycycle .frycycle-l{position:absolute;left:6.601cqw;top:0;bottom:0;width:41.254cqw;display:flex;flex-direction:column;justify-content:center;z-index:3}
+.cv-frycycle .frycycle-lab{font-family:'DM Mono';font-size:1.403cqw;letter-spacing:.15em;color:#7b8a5a}
+.cv-frycycle .frycycle-wm{font-weight:800;font-size:7.591cqw;letter-spacing:-.045em;margin:1.32cqw 0 0.33cqw}
+.cv-frycycle .frycycle-wm span{color:#86a04f}
+.cv-frycycle .frycycle-tag{font-family:'Instrument Serif';font-style:italic;font-size:3.96cqw;color:#4b5536}
+.cv-frycycle .frycycle-m{display:flex;flex-direction:column;gap:1.155cqw;margin-top:3.3cqw}
+.cv-frycycle .frycycle-m div{display:flex;align-items:baseline;gap:1.485cqw;font-size:1.733cqw;color:#5d644f}
+.cv-frycycle .frycycle-m b{font-size:2.805cqw;font-weight:700;color:#2c3322;letter-spacing:-.02em;min-width:10.231cqw}
+.cv-frycycle .frycycle-crop{position:absolute;right:2.31cqw;top:1.32cqw;width:55.099cqw;height:63.383cqw;overflow:hidden;z-index:2;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 96%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 96%,transparent 100%)}
+.cv-frycycle .frycycle-ph{position:absolute;width:183.449cqw;left:-63.696cqw;top:-32.492cqw;max-width:none}
+.cv-frycycle .front{height:34.653cqw;right:47.855cqw;bottom:3.3cqw;z-index:1;transform:rotate(-4deg);opacity:.98}
+.cv-safety{background:#e6dfd3;font-family:'Inter';color:#2b2523}
+.cv-safety svg{position:absolute;inset:0}
+.cv-safety .safety-card{position:absolute;left:4.62cqw;bottom:4.29cqw;width:37.624cqw;background:#fffdf9;border-radius:2.31cqw;padding:2.31cqw 2.64cqw;box-shadow:0 2.97cqw 6.601cqw rgba(60,45,30,.22)}
+.cv-safety .safety-k{font-family:'DM Mono';font-size:1.32cqw;letter-spacing:.14em;color:#4a6b45;display:flex;align-items:center;gap:0.99cqw}
+.cv-safety .safety-k:before{content:'';width:1.155cqw;height:1.155cqw;border-radius:50%;background:#4a8a50}
+.cv-safety .safety-t{font-weight:700;font-size:3.3cqw;letter-spacing:-.03em;margin:0.99cqw 0 1.485cqw}
+.cv-safety .safety-li{display:flex;align-items:center;gap:1.32cqw;font-size:1.65cqw;color:#5b524d;margin-top:0.825cqw}
+.cv-safety .safety-ic{width:2.475cqw;height:2.475cqw;border-radius:0.66cqw;display:grid;place-items:center;font-size:1.403cqw;font-weight:700;color:#fff}
+.cv-safety .safety-title{position:absolute;left:4.62cqw;top:3.96cqw}
+.cv-safety .safety-title b{display:block;font-weight:800;font-size:4.95cqw;letter-spacing:-.045em;color:#2b2523}
+.cv-safety .safety-title span{font-family:'DM Mono';font-size:1.403cqw;letter-spacing:.14em;color:#7c6f66}
+.cv-safety .safety-badge{position:absolute;right:3.63cqw;top:3.96cqw;font-family:'DM Mono';font-size:1.32cqw;letter-spacing:.1em;background:#2b2523;color:#f3ece6;padding:0.99cqw 1.65cqw;border-radius:3.3cqw}
+.cv-apple{background:radial-gradient(80% 120% at 80% 30%,#ffd9e1 0%,#fdf1f3 50%,#f7f4f5 100%);font-family:'Inter';color:#1d1d1f}
+.cv-apple .apple-glow{position:absolute;width:49.505cqw;height:49.505cqw;border-radius:50%;background:#fa2d48;filter:blur(19.802cqw);opacity:.28;right:4.95cqw;top:9.901cqw}
+.cv-apple .apple-l{position:absolute;left:6.601cqw;top:0;bottom:0;width:41.254cqw;display:flex;flex-direction:column;justify-content:center}
+.cv-apple .apple-lab{font-family:'DM Mono';font-size:1.403cqw;letter-spacing:.15em;color:#b2424f}
+.cv-apple h1{font-weight:800;font-size:7.591cqw;letter-spacing:-.05em;line-height:.98;margin:1.65cqw 0 1.98cqw}
+.cv-apple p{font-size:2.063cqw;line-height:1.5;color:#55525a;max-width:36.304cqw}
+.cv-apple .apple-phone{position:absolute;right:10.561cqw;top:4.95cqw;width:33.003cqw;height:67.657cqw;border-radius:6.271cqw;background:#111;padding:1.32cqw;box-shadow:0 4.95cqw 9.901cqw rgba(120,20,40,.28);transform:rotate(4deg)}
+.cv-apple .apple-scr{width:100%;height:100%;border-radius:5.116cqw;background:#fff;overflow:hidden;padding:4.95cqw 2.31cqw 0;position:relative}
+.cv-apple .apple-isl{position:absolute;left:50%;top:1.485cqw;width:9.571cqw;height:2.805cqw;border-radius:1.98cqw;background:#111;transform:translateX(-50%)}
+.cv-apple .apple-pl{font-weight:800;font-size:3.135cqw;letter-spacing:-.03em}
+.cv-apple .apple-pls{font-size:1.485cqw;color:#8a8a8e;margin:0.33cqw 0 1.65cqw}
+.cv-apple .apple-tg{display:flex;justify-content:space-between;align-items:center;background:#f4f4f6;border-radius:1.815cqw;padding:1.485cqw 1.65cqw;font-size:1.65cqw;font-weight:600}
+.cv-apple .apple-sw{width:4.95cqw;height:2.97cqw;border-radius:1.65cqw;background:#fa2d48;position:relative}
+.cv-apple .apple-sw:after{content:'';position:absolute;right:0.33cqw;top:0.33cqw;width:2.31cqw;height:2.31cqw;border-radius:50%;background:#fff;box-shadow:0 0.165cqw 0.33cqw rgba(0,0,0,.25)}
+.cv-apple .apple-song{display:flex;align-items:center;gap:1.32cqw;padding:1.155cqw 0;border-bottom:0.165cqw solid #efeff1}
+.cv-apple .apple-art{width:4.62cqw;height:4.62cqw;border-radius:0.99cqw;flex:none}
+.cv-apple .apple-song b{font-size:1.568cqw;font-weight:600;display:flex;align-items:center;gap:0.66cqw}
+.cv-apple .apple-song span{font-size:1.32cqw;color:#8a8a8e}
+.cv-apple .apple-e{font-size:1.073cqw;font-weight:700;background:#8a8a8e;color:#fff;border-radius:0.33cqw;padding:0 0.495cqw;line-height:1.485cqw}
+.cv-apple .apple-sk{opacity:.38}
+.cv-apple .apple-sk .apple-meta:after{content:'Skipped';font-size:1.238cqw;color:#fa2d48;font-weight:600;margin-left:auto}
+.cv-apple .apple-meta{flex:1;display:flex;align-items:center}
+
 .card-desc{font-size:14px;color:var(--muted);line-height:1.6;margin-top:14px;max-width:560px;}
 .card-link{margin-top:8px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--brown);display:inline-flex;align-items:center;gap:.4rem;transition:gap .2s;}
 .card:hover .card-link{gap:.7rem;}
@@ -206,7 +302,7 @@ footer{background:var(--brown);color:rgba(255,255,255,.55);text-align:center;pad
       <a class="card" href="https://studio-key.vercel.app/" target="_blank" rel="noopener">
         <h3 class="card-title">StudioKey</h3>
         <div class="card-meta"><span>Category</span><span class="card-tag">Product Strategy</span></div>
-        <div class="card-media"><img src="Studio (1).png" alt="StudioKey"></div>
+        <div class="card-media"><div class="cv cv-studiokey" aria-hidden="true"><div class="studiokey-grid"></div><div class="studiokey-l"><div class="studiokey-lab">PRODUCT CASE STUDY</div><h1>Studio<em>Key</em></h1><p>Scheduling, analytics and AI coaching for boutique fitness studios — at a fraction of enterprise prices.</p><div class="studiokey-chips"><span class="studiokey-chip">17 user interviews</span><span class="studiokey-chip">RICE prioritisation</span><span class="studiokey-chip">$29–$99 pricing</span></div></div><div class="studiokey-card studiokey-c1"><div class="studiokey-h"><b>Today's classes</b><span>STUDIO VIEW</span></div><div class="studiokey-row"><span class="studiokey-t">7:00 AM</span><div class="studiokey-n">Vinyasa Flow<small>Instructor · Maya</small><div class="studiokey-bar"><i style="width:90%"></i></div></div><span class="studiokey-p">18/20</span></div><div class="studiokey-row"><span class="studiokey-t">12:15 PM</span><div class="studiokey-n">Power Sculpt<small>Instructor · Jordan</small><div class="studiokey-bar"><i style="width:65%"></i></div></div><span class="studiokey-p">13/20</span></div><div class="studiokey-row"><span class="studiokey-t">6:30 PM</span><div class="studiokey-n">Slow Burn Pilates<small>Instructor · Lena</small><div class="studiokey-bar"><i style="width:100%"></i></div></div><span class="studiokey-p">FULL</span></div></div><div class="studiokey-card studiokey-c2"><div class="studiokey-k">AI COACH</div><p>Evening Pilates sells out every week. Add a second 7:45 PM class?</p></div></div></div>
         <p class="card-desc">A management platform for boutique fitness studios overpaying for enterprise software — scheduling, analytics, and AI coaching at a fraction of the cost.</p>
         <span class="card-link">View project →</span>
       </a>
@@ -214,7 +310,7 @@ footer{background:var(--brown);color:rgba(255,255,255,.55);text-align:center;pad
       <a class="card" href="tiktok.html">
         <h3 class="card-title">TikTok Effect House</h3>
         <div class="card-meta"><span>Category</span><span class="card-tag">Creator + AR Design</span></div>
-        <div class="card-media dark"><img src="tiktok-dashboard.jpg" style="object-position:left center" alt="TikTok Effect House dashboard showing 8M+ views"></div>
+        <div class="card-media"><div class="cv cv-tiktok" aria-hidden="true"><div class="tiktok-g1"></div><div class="tiktok-g2"></div><div class="tiktok-l"><div class="tiktok-lab">AR EFFECTS · EFFECT HOUSE</div><div class="tiktok-big">8M+</div><div class="tiktok-sub">views across five AR effects I built</div><div class="tiktok-stats"><div>491K<small>TRIES</small></div><div>432K<small>LIKES</small></div><div>33.8K<small>POSTS</small></div></div></div><div class="tiktok-card"><div class="tiktok-top"><div class="tiktok-thumb">♥</div><div><b>Hearts and Kisses</b><span>● Active</span></div></div><div class="tiktok-v">4.7M</div><div class="tiktok-vl">VIEWS</div><span class="tiktok-pill">Top 5% of all effects</span><div class="tiktok-rate"><span>Try-to-post rate</span><b>10.6%</b></div></div><span class="tiktok-h" style="right:43.234cqw;top:11.551cqw;font-size:3.3cqw;transform:rotate(-14deg)">♥</span><span class="tiktok-h" style="right:3.96cqw;top:52.475cqw;font-size:4.29cqw;transform:rotate(12deg)">♥</span><span class="tiktok-h" style="right:44.884cqw;top:49.505cqw;font-size:2.145cqw;opacity:.8">♥</span><span class="tiktok-h" style="right:24.752cqw;top:6.601cqw;font-size:1.98cqw;opacity:.7">♥</span></div></div>
         <p class="card-desc">Five AR effects with 8M+ views, including Hearts and Kisses — a top-5% effect with 4.7M views and a 10.6% try-to-post rate.</p>
         <span class="card-link">See the results →</span>
       </a>
@@ -222,7 +318,7 @@ footer{background:var(--brown);color:rgba(255,255,255,.55);text-align:center;pad
       <a class="card" href="frycycle.html">
         <h3 class="card-title">FryCycle</h3>
         <div class="card-meta"><span>Category</span><span class="card-tag">Product Launch + Team Pitch</span></div>
-        <div class="card-media"><img class="fc-crop" src="FryCycle%2011%20-%20Packaging.png" alt="FryCycle oil filter packaging"></div>
+        <div class="card-media"><div class="cv cv-frycycle" aria-hidden="true"><div class="frycycle-wave"></div><div class="frycycle-l"><div class="frycycle-lab">PRODUCT LAUNCH · TEAM PITCH</div><div class="frycycle-wm">Fry<span>Cycle</span></div><div class="frycycle-tag">Filter. Reuse. Save.</div><div class="frycycle-m"><div><b>$75</b>retail price</div><div><b>22.1%</b>purchase intent</div><div><b>$888K</b>projected NPV</div></div></div><div class="frycycle-crop"><img class="frycycle-ph" src="FryCycle%2011%20-%20Packaging.png"></div></div></div>
         <p class="card-desc">A $75 stainless steel oil filter for home cooks, taken from customer interviews and conjoint analysis to pricing, operations, and an $888K NPV.</p>
         <span class="card-link">Read case study →</span>
       </a>
@@ -230,7 +326,7 @@ footer{background:var(--brown);color:rgba(255,255,255,.55);text-align:center;pad
       <a class="card" href="safety-cycle.html">
         <h3 class="card-title">Safety Cycle</h3>
         <div class="card-meta"><span>Category</span><span class="card-tag">Hackathon + AI Build</span></div>
-        <div class="card-media contain"><img src="safety-cycle-card.svg" alt="Safety Cycle route map"></div>
+        <div class="card-media"><div class="cv cv-safety" aria-hidden="true"><svg viewBox="0 0 606 396" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="blk" width="64" height="52" patternUnits="userSpaceOnUse"><rect x="6" y="6" width="52" height="40" rx="5" fill="#f4efe6"/></pattern></defs><rect width="606" height="396" fill="url(#blk)"/><path d="M-10 118 C 90 92, 170 150, 270 112 S 470 40, 620 70 L620 -10 L-10 -10Z" fill="#cfdce0"/><path d="M-10 118 C 90 92, 170 150, 270 112 S 470 40, 620 70" fill="none" stroke="#bccdd3" stroke-width="2"/><rect x="390" y="230" width="116" height="92" rx="8" fill="#d5ddc2"/><rect x="198" y="134" width="12" height="270" fill="#ddd5c7"/><rect x="0" y="198" width="606" height="10" fill="#ddd5c7"/><!-- risky route --><path d="M300 352 L300 250 L430 250 L430 168 L540 168" fill="none" stroke="#c9634f" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round" opacity=".85"/><g transform="translate(430 228)"><circle r="12" fill="#c9634f"/><path d="M-5 -5 L5 5 M5 -5 L-5 5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></g><g transform="translate(345 250)"><path d="M0 -12 L11 8 L-11 8Z" fill="#e0a040" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><rect x="-1.2" y="-5" width="2.4" height="7" fill="#fff"/><circle cy="5" r="1.4" fill="#fff"/></g><!-- safe route --><path d="M300 352 L300 302 L362 302 L362 202 L486 202 L486 168 L540 168" fill="none" stroke="#fff" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/><path d="M300 352 L300 302 L362 302 L362 202 L486 202 L486 168 L540 168" fill="none" stroke="#3f6b44" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="300" cy="352" r="9" fill="#fff" stroke="#2b2523" stroke-width="4"/><g transform="translate(540 168)"><circle r="15" fill="#2b2523"/><circle r="5" fill="#fff"/></g></svg><div class="safety-title"><b>Safety Cycle</b><span>SAFER BIKE ROUTES · BOSTON</span></div><div class="safety-badge">HACKACHUSETTS 2026</div><div class="safety-card"><div class="safety-k">SAFEST ROUTE</div><div class="safety-t">Around the risk, not through it</div><div class="safety-li"><span class="safety-ic" style="background:#c9634f">✕</span>Skips blocked bike lanes</div><div class="safety-li"><span class="safety-ic" style="background:#e0a040">!</span>Avoids construction &amp; crash hotspots</div><div class="safety-li"><span class="safety-ic" style="background:#3f6b44">✓</span>Prefers protected lanes</div></div></div></div>
         <p class="card-desc">A Boston bike app that routes riders around construction, blocked bike lanes, and accident-prone streets — built with Kiro at Hackachusetts 2026.</p>
         <span class="card-link">Read case study →</span>
       </a>
@@ -238,7 +334,7 @@ footer{background:var(--brown);color:rgba(255,255,255,.55);text-align:center;pad
       <a class="card" href="apple-music.html">
         <h3 class="card-title">Apple Music — Clean Mode</h3>
         <div class="card-meta"><span>Category</span><span class="card-tag">Product + Case Study</span></div>
-        <div class="card-media"><img src="images.jpeg" alt="Apple Music case study"></div>
+        <div class="card-media"><div class="cv cv-apple" aria-hidden="true"><div class="apple-glow"></div><div class="apple-l"><div class="apple-lab">PRODUCT CASE STUDY</div><h1>Apple Music<br>Clean Mode</h1><p>One tap to skip explicit songs in the moment — without locking down your library.</p></div><div class="apple-phone"><div class="apple-scr"><div class="apple-isl"></div><div class="apple-pl">Road Trip Mix</div><div class="apple-pls">24 songs · 1 hr 22 min</div><div class="apple-tg">Skip Explicit Songs<div class="apple-sw"></div></div><div class="apple-song"><div class="apple-art" style="background:linear-gradient(135deg,#f6a,#a6f)"></div><div class="apple-meta"><div><b>Golden Hour Drive</b><span>The Lanterns</span></div></div></div><div class="apple-song apple-sk"><div class="apple-art" style="background:linear-gradient(135deg,#333,#777)"></div><div class="apple-meta"><div><b>Late Night <i class="apple-e">E</i></b><span>Kairo</span></div></div></div><div class="apple-song"><div class="apple-art" style="background:linear-gradient(135deg,#fc6,#f66)"></div><div class="apple-meta"><div><b>Paper Planes Home</b><span>Wildwood</span></div></div></div><div class="apple-song"><div class="apple-art" style="background:linear-gradient(135deg,#6cf,#36a)"></div><div class="apple-meta"><div><b>Blue Coastline</b><span>Marin</span></div></div></div><div class="apple-song apple-sk"><div class="apple-art" style="background:linear-gradient(135deg,#a33,#311)"></div><div class="apple-meta"><div><b>No Rules <i class="apple-e">E</i></b><span>Static Youth</span></div></div></div><div class="apple-song"><div class="apple-art" style="background:linear-gradient(135deg,#9c6,#4a7)"></div><div class="apple-meta"><div><b>Sunday Light</b><span>Odessa Rae</span></div></div></div></div></div></div></div>
         <p class="card-desc">A one-tap "Skip Explicit Songs" toggle for in-the-moment clean playback — without locking down your library.</p>
         <span class="card-link">Read case study →</span>
       </a>
