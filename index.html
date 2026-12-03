@@ -37,7 +37,7 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 a{color:inherit;text-decoration:none;}
-.wrap{max-width:1080px;margin:0 auto;padding:0 2rem;}
+.wrap{max-width:1400px;margin:0 auto;padding:0 2rem;}
 
 /* NAV */
 .nav{
@@ -46,7 +46,7 @@ a{color:inherit;text-decoration:none;}
   backdrop-filter:blur(12px);
   border-bottom:1px solid var(--line);
 }
-.nav-inner{max-width:1080px;margin:0 auto;padding:1.1rem 2rem;display:flex;justify-content:space-between;align-items:center;}
+.nav-inner{max-width:1400px;margin:0 auto;padding:1.1rem 2rem;display:flex;justify-content:space-between;align-items:center;}
 .nav-logo{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;color:var(--brown);letter-spacing:.01em;}
 .nav-links{display:flex;gap:2rem;}
 .nav-links a{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);transition:color .2s;}
@@ -54,7 +54,7 @@ a{color:inherit;text-decoration:none;}
 
 /* HERO */
 .hero{padding:7rem 0 5rem;}
-.hero-inner{max-width:1080px;margin:0 auto;padding:0 2rem;}
+.hero-inner{max-width:1400px;margin:0 auto;padding:0 2rem;}
 .hero h1{
   font-family:'Playfair Display',serif;
   font-weight:600;
@@ -93,36 +93,45 @@ a{color:inherit;text-decoration:none;}
 /* ABOUT */
 .about{border-top:1px solid var(--line);}
 .about-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:4rem;align-items:start;}
-.about-photo{border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:#e8e2dc;}
+.about-photo{max-width:520px;border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:#e8e2dc;}
 .about-photo img{width:100%;height:100%;object-fit:cover;}
 .about-body p{color:#4a4340;font-size:1.02rem;line-height:1.85;}
 .about-body p + p{margin-top:1.2rem;}
 
 /* SELECTED WORK */
 .work{border-top:1px solid var(--line);}
-.work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem;margin-top:2.5rem;}
-.card{
-  background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;
-  display:flex;flex-direction:column;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;
+.work-grid{display:grid;grid-template-columns:repeat(2,1fr);column-gap:2rem;row-gap:5rem;margin-top:3.5rem;}
+.card{display:flex;flex-direction:column;}
+.card-title{
+  font-family:'Playfair Display',serif;font-size:clamp(1.6rem,2.4vw,2.1rem);font-weight:600;
+  color:var(--brown);letter-spacing:-.01em;line-height:1.15;
+  padding-bottom:1rem;border-bottom:1px solid var(--line);transition:color .25s;
 }
-.card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(80,68,67,0.10);border-color:#d8cfc7;}
-.card-media{height:190px;background:#efe9e3;overflow:hidden;display:flex;align-items:center;justify-content:center;}
-.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
-.card:hover .card-media img{transform:scale(1.04);}
-.card-media img.fc-crop{object-position:50% 60%;transform:scale(1.9);transform-origin:49% 60%;}
-.card:hover .card-media img.fc-crop{transform:scale(1.98);}
-.card-body{padding:1.6rem 1.5rem 1.8rem;flex:1;display:flex;flex-direction:column;}
-.card-tag{
-  font-size:.66rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);
-  font-weight:700;margin-bottom:.7rem;
+.card-meta{
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  padding:.85rem 0;border-bottom:1px solid var(--line);margin-bottom:1.1rem;
+  font-size:.82rem;color:var(--ink);
 }
-.card-title{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:600;color:var(--brown);margin-bottom:.55rem;}
-.card-desc{font-size:.9rem;color:var(--muted);line-height:1.6;flex:1;}
-.card-link{margin-top:1.2rem;font-size:.8rem;font-weight:600;letter-spacing:.05em;color:var(--brown);display:inline-flex;align-items:center;gap:.4rem;transition:gap .2s;}
-.card-link:hover{gap:.7rem;}
-.card.soon{background:transparent;border-style:dashed;}
-.card.soon .card-media{background:transparent;color:var(--muted);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;}
-.card.soon:hover{transform:none;box-shadow:none;}
+.card-tag{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500;text-align:right;}
+.card-media{
+  aspect-ratio:3/2;border-radius:14px;overflow:hidden;background:#efe9e3;
+  transition:box-shadow .4s ease;
+}
+.card-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease;}
+.card-media.contain img{object-fit:contain;}
+.card.featured{grid-column:1 / -1;}
+.card.featured .card-media{aspect-ratio:21/9;}
+.card.featured .card-title{font-size:clamp(2rem,3.6vw,3rem);}
+.card.featured .card-desc{font-size:1.05rem;max-width:720px;}
+.card-media.dark{background:#161616;}
+.card:hover .card-media{box-shadow:0 24px 50px rgba(80,68,67,0.16);}
+.card:hover .card-media img{transform:scale(1.035);}
+.card-media img.fc-crop{object-position:50% 62%;transform:scale(2.3);transform-origin:51% 57%;}
+.card:hover .card-media img.fc-crop{transform:scale(2.38);}
+.card-desc{font-size:.95rem;color:var(--muted);line-height:1.65;margin-top:1.3rem;max-width:560px;}
+.card-link{margin-top:.9rem;font-size:.8rem;font-weight:600;letter-spacing:.05em;color:var(--brown);display:inline-flex;align-items:center;gap:.4rem;transition:gap .2s;}
+.card:hover .card-link{gap:.7rem;}
+.card:hover .card-title{color:var(--accent);}
 
 /* CONTACT */
 .contact{border-top:1px solid var(--line);background:var(--brown);color:#f3ece6;}
@@ -146,7 +155,8 @@ footer{background:var(--brown);color:rgba(255,255,255,.55);text-align:center;pad
   .nav-links{gap:1.1rem;}
   .about-grid{grid-template-columns:1fr;gap:2.5rem;}
   .about-photo{max-width:360px;}
-  .work-grid{grid-template-columns:1fr;}
+  .work-grid{grid-template-columns:1fr;row-gap:3.5rem;}
+  .card.featured .card-media{aspect-ratio:3/2;}
 }
 @media(max-width:560px){
   .wrap,.hero-inner,.nav-inner{padding-left:1.3rem;padding-right:1.3rem;}
@@ -201,54 +211,44 @@ footer{background:var(--brown);color:rgba(255,255,255,.55);text-align:center;pad
     <h2>Things I've built.</h2>
     <div class="work-grid">
 
-      <a class="card" href="tiktok.html">
-        <div class="card-media"><img src="tiktok-card.jpg" alt="TikTok Effect House dashboard" style="object-position:left top"></div>
-        <div class="card-body">
-          <div class="card-tag">Creator · AR Design</div>
-          <div class="card-title">TikTok Effect House</div>
-          <div class="card-desc">Five AR effects with 8M+ views, including Hearts and Kisses — a top-5% effect with 4.7M views and a 10.6% try-to-post rate.</div>
-          <span class="card-link">See the results →</span>
-        </div>
-      </a>
-
-      <a class="card" href="https://studio-key.vercel.app/" target="_blank" rel="noopener">
+      <a class="card featured" href="https://studio-key.vercel.app/" target="_blank" rel="noopener">
+        <h3 class="card-title">StudioKey</h3>
+        <div class="card-meta"><span>Category</span><span class="card-tag">Product Strategy</span></div>
         <div class="card-media"><img src="Studio (1).png" alt="StudioKey"></div>
-        <div class="card-body">
-          <div class="card-tag">Product Strategy</div>
-          <div class="card-title">StudioKey</div>
-          <div class="card-desc">A management platform for boutique fitness studios overpaying for enterprise software — scheduling, analytics, and AI coaching at a fraction of the cost.</div>
-          <span class="card-link">View project →</span>
-        </div>
+        <p class="card-desc">A management platform for boutique fitness studios overpaying for enterprise software — scheduling, analytics, and AI coaching at a fraction of the cost.</p>
+        <span class="card-link">View project →</span>
       </a>
 
-      <a class="card" href="safety-cycle.html">
-        <div class="card-media"><img src="safety-cycle-card.svg" alt="Safety Cycle route map"></div>
-        <div class="card-body">
-          <div class="card-tag">Hackathon · AI Build</div>
-          <div class="card-title">Safety Cycle</div>
-          <div class="card-desc">A Boston bike app that routes riders around construction, blocked bike lanes, and accident-prone streets — built with Kiro at Hackachusetts 2026.</div>
-          <span class="card-link">Read case study →</span>
-        </div>
-      </a>
-
-      <a class="card" href="apple-music.html">
-        <div class="card-media"><img src="images.jpeg" alt="Apple Music case study"></div>
-        <div class="card-body">
-          <div class="card-tag">Product · Case Study</div>
-          <div class="card-title">Apple Music — Clean Mode</div>
-          <div class="card-desc">A one-tap "Skip Explicit Songs" toggle for in-the-moment clean playback — without locking down your library.</div>
-          <span class="card-link">Read case study →</span>
-        </div>
+      <a class="card" href="tiktok.html">
+        <h3 class="card-title">TikTok Effect House</h3>
+        <div class="card-meta"><span>Category</span><span class="card-tag">Creator + AR Design</span></div>
+        <div class="card-media dark"><img src="tiktok-dashboard.jpg" style="object-position:left center" alt="TikTok Effect House dashboard showing 8M+ views"></div>
+        <p class="card-desc">Five AR effects with 8M+ views, including Hearts and Kisses — a top-5% effect with 4.7M views and a 10.6% try-to-post rate.</p>
+        <span class="card-link">See the results →</span>
       </a>
 
       <a class="card" href="frycycle.html">
+        <h3 class="card-title">FryCycle</h3>
+        <div class="card-meta"><span>Category</span><span class="card-tag">Product Launch + Team Pitch</span></div>
         <div class="card-media"><img class="fc-crop" src="FryCycle%2011%20-%20Packaging.png" alt="FryCycle oil filter packaging"></div>
-        <div class="card-body">
-          <div class="card-tag">Product Launch · Team Pitch</div>
-          <div class="card-title">FryCycle</div>
-          <div class="card-desc">A $75 stainless steel oil filter for home cooks, taken from customer interviews and conjoint analysis to pricing, operations, and an $888K NPV.</div>
-          <span class="card-link">Read case study →</span>
-        </div>
+        <p class="card-desc">A $75 stainless steel oil filter for home cooks, taken from customer interviews and conjoint analysis to pricing, operations, and an $888K NPV.</p>
+        <span class="card-link">Read case study →</span>
+      </a>
+
+      <a class="card" href="safety-cycle.html">
+        <h3 class="card-title">Safety Cycle</h3>
+        <div class="card-meta"><span>Category</span><span class="card-tag">Hackathon + AI Build</span></div>
+        <div class="card-media contain"><img src="safety-cycle-card.svg" alt="Safety Cycle route map"></div>
+        <p class="card-desc">A Boston bike app that routes riders around construction, blocked bike lanes, and accident-prone streets — built with Kiro at Hackachusetts 2026.</p>
+        <span class="card-link">Read case study →</span>
+      </a>
+
+      <a class="card" href="apple-music.html">
+        <h3 class="card-title">Apple Music — Clean Mode</h3>
+        <div class="card-meta"><span>Category</span><span class="card-tag">Product + Case Study</span></div>
+        <div class="card-media"><img src="images.jpeg" alt="Apple Music case study"></div>
+        <p class="card-desc">A one-tap "Skip Explicit Songs" toggle for in-the-moment clean playback — without locking down your library.</p>
+        <span class="card-link">Read case study →</span>
       </a>
 
     </div>
