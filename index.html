@@ -109,6 +109,8 @@ a{color:inherit;text-decoration:none;}
 .card-media{height:190px;background:#efe9e3;overflow:hidden;display:flex;align-items:center;justify-content:center;}
 .card-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
 .card:hover .card-media img{transform:scale(1.04);}
+.card-media img.fc-crop{object-position:50% 60%;transform:scale(1.9);transform-origin:49% 60%;}
+.card:hover .card-media img.fc-crop{transform:scale(1.98);}
 .card-body{padding:1.6rem 1.5rem 1.8rem;flex:1;display:flex;flex-direction:column;}
 .card-tag{
   font-size:.66rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);
@@ -235,6 +237,16 @@ footer{background:var(--brown);color:rgba(255,255,255,.55);text-align:center;pad
           <div class="card-tag">Product · Case Study</div>
           <div class="card-title">Apple Music — Clean Mode</div>
           <div class="card-desc">A one-tap "Skip Explicit Songs" toggle for in-the-moment clean playback — without locking down your library.</div>
+          <span class="card-link">Read case study →</span>
+        </div>
+      </a>
+
+      <a class="card" href="frycycle.html">
+        <div class="card-media"><img class="fc-crop" src="FryCycle%2011%20-%20Packaging.png" alt="FryCycle oil filter packaging"></div>
+        <div class="card-body">
+          <div class="card-tag">Product Launch · Team Pitch</div>
+          <div class="card-title">FryCycle</div>
+          <div class="card-desc">A $75 stainless steel oil filter for home cooks, taken from customer interviews and conjoint analysis to pricing, operations, and an $888K NPV.</div>
           <span class="card-link">Read case study →</span>
         </div>
       </a>
